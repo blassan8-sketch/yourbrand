@@ -1,0 +1,214 @@
+/* Theme overrides for dark mode */
+.theme-toggle-btn {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+
+/* Dark mode root */
+.dark-mode body {
+  background-color: #0b0b0b !important;
+  color: #ffffff !important;
+}
+
+/* Nav and common white/bg elements to dark shades */
+.dark-mode nav,
+.dark-mode .bg-white,
+.dark-mode .bg-gray-50,
+.dark-mode [class*="bg-gradient-to"],
+.dark-mode [class*="bg-"] {
+  background-image: none !important;
+  background-color: #0f1720 !important; /* dark grey */
+}
+
+/* Cards and panels */
+.dark-mode .bg-white, .dark-mode .bg-white.p-8, .dark-mode .bg-white.p-6 {
+  background-color: #111827 !important;
+}
+
+/* Text colors */
+.dark-mode .text-gray-600,
+.dark-mode .text-gray-700,
+.dark-mode .text-secondary,
+.dark-mode p,
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode a {
+  color: #e5e7eb !important; /* light grey / white-ish */
+}
+
+/* Form fields in dark mode */
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select,
+.dark-mode .w-full input,
+.dark-mode .ai-chat-input input,
+.dark-mode input[type="text"],
+.dark-mode input[type="email"],
+.dark-mode input[type="tel"],
+.dark-mode input[type="password"],
+.dark-mode textarea {
+  background-color: #111827 !important; /* dark grey */
+  color: #e5e7eb !important; /* light text */
+  border-color: #1f2937 !important;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: #9ca3af !important; /* muted placeholder */
+}
+
+.dark-mode select {
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+.dark-mode button,
+.dark-mode .bg-primary,
+.dark-mode .open-getstarted {
+  background-color: #374151 !important; /* darker accent for buttons */
+  color: #f8fafc !important;
+  border-color: #374151 !important;
+}
+
+.dark-mode .border {
+  border-color: #1f2937 !important;
+}
+
+.dark-mode .text-primary {
+  color: #e2e8f0 !important; /* softened primary */
+}
+
+/* Buttons with primary bg */
+.dark-mode .bg-primary {
+  background-color: #374151 !important; /* dark gray for accents */
+}
+
+/* Footer */
+.dark-mode footer,
+.dark-mode .bg-secondary {
+  background-color: #000000 !important;
+  color: #f8fafc !important;
+}
+
+/* Borders */
+.dark-mode .border-gray-100,
+.dark-mode .border-t,
+.dark-mode .border {
+  border-color: #1f2937 !important;
+}
+
+/* Ensure links in dark mode are visible */
+.dark-mode a:hover,
+.dark-mode a:focus {
+  color: #ffffff !important;
+}
+
+/* Small toggle button visuals */
+.theme-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.theme-toggle button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.theme-toggle button.active {
+  background-color: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* Mobile menu spacing for toggles */
+.mobile-theme-actions { padding: 0.5rem 1rem; }
+
+/* Language toggle buttons */
+.lang-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.lang-toggle button {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.06);
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lang-toggle button.active {
+  background-color: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.25);
+}
+
+/* Hide Google Translate top banner and logos */
+iframe.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+/* Remove page offset Google sometimes applies when banner is present */
+html, body {
+  top: 0 !important;
+}
+
+/* Hide the small Google logo/link the widget may add */
+.goog-logo-link, .goog-te-gadget-icon {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* If the gadget area is injected, keep it visually minimal */
+.goog-te-gadget {
+  height: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* RTL adjustments for Arabic translations */
+.rtl {
+  direction: rtl;
+}
+
+/* Example: swap some flex directions for rtl if needed */
+.rtl .flex-row-reverse-on-rtl {
+  flex-direction: row-reverse;
+}
+
+/* Extra aggressive hiding of translate iframes/widgets */
+iframe[src*="translate"], iframe[src*="translate.google"], iframe[src*="goog"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+}
+
+
+
+/* Target the official skiptranslate class used by Google - hide those elements */
+iframe.skiptranslate,
+.skiptranslate,
+.skiptranslate * {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+}
+
+
