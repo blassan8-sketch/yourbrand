@@ -281,7 +281,7 @@
                     renderMessages(history);
                     return; // we've answered the user's heading query
                 }
-                if (lower.includes('menu') || lower.includes('pages') || lower.includes('browse')){
+                if (lower.includes('menu') || lower.includes('pages') || lower.includes('browse') || lower.includes('site map') || lower.includes('sitemap') || lower.includes('nav') || lower.includes('navigation')){
                     const menu = createBotMenuMessage('Choose a page to open:', getAllPagesButtons());
                     history.push(menu);
                 } else if (lower.includes('about') || lower.includes('our story') || lower.includes('story') || lower.includes('about us') || lower.includes('our mission') || lower.includes('our vision') || lower.includes('mission') || lower.includes('vision')){
