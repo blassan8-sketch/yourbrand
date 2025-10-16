@@ -94,6 +94,30 @@
             {label:'Contact', href:'contact.html'}
         ];
 
+        // Preload headings (h1-h4) and title/description for each configured page.
+        // Stored in pageHeadings[href] = {title, desc, headings: [..], href}
+        const pageHeadings = {};
+        (async function preloadPages(){
+            for (const p of PAGES){
+                try{
+                    const res = await fetch(p.href, {cache:'no-store'});
+                    if (!res.ok){ pageHeadings[p.href] = {title:p.label, desc:'', headings:[], href:p.href}; continue; }
+                    const txt = await res.text();
+                    const doc = new DOMParser().parseFromString(txt, 'text/html');
+                    const title = doc.querySelector('title')?.textContent?.trim() || p.label;
+                    const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+                    const headings = [];
+                    ['h1','h2','h3','h4'].forEach(tag=>{
+                        doc.querySelectorAll(tag).forEach(h=>{ const t = (h.textContent||'').trim(); if (t) headings.push({tag, text:t}); });
+                    });
+                    pageHeadings[p.href] = {title, desc, headings, href:p.href};
+                }catch(e){
+                    // fallback on failure
+                    pageHeadings[p.href] = {title:p.label, desc:'', headings:[], href:p.href};
+                }
+            }
+        })();
+
         // Load history
         const history = JSON.parse(localStorage.getItem('aiChatHistory')||'[]');
         // If history empty, show initial menu
@@ -237,6 +261,26 @@
                 typing.remove();
                 // For message texts that match our menu triggers, show menu
                 const lower = text.toLowerCase();
+                // Check if the user typed a heading that appears on any configured page (match headings h1-h4)
+                const matches = [];
+                const q = text.toLowerCase();
+                for (const href in pageHeadings){
+                    const meta = pageHeadings[href];
+                    if (!meta) continue;
+                    const found = (meta.headings||[]).find(h=> h.text && h.text.toLowerCase().includes(q));
+                    if (found){
+                        matches.push({href: meta.href, title: meta.title, heading: found.text});
+                    }
+                }
+                if (matches.length > 0){
+                    // Create a bot message listing matching pages with quick link buttons
+                    const buttons = matches.map(m=>({type:'link', label: m.title + (m.heading?(' — '+m.heading):''), href: m.href}));
+                    buttons.push({type:'action', label:'Back to menu', action:'main-menu'});
+                    history.push(createBotMenuMessage('I found these pages that contain that heading:', buttons));
+                    localStorage.setItem('aiChatHistory', JSON.stringify(history));
+                    renderMessages(history);
+                    return; // we've answered the user's heading query
+                }
                 if (lower.includes('menu') || lower.includes('pages') || lower.includes('browse')){
                     const menu = createBotMenuMessage('Choose a page to open:', getAllPagesButtons());
                     history.push(menu);

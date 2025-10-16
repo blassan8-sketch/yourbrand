@@ -1,0 +1,2 @@
+cd 'c:\PRASAD\Work\HTML\YourBrand-html'; python -m http.server 8000 --bind 127.0.0.1
+cd 'c:\PRASAD\Work\HTML\YourBrand-html'; powershell -NoProfile -ExecutionPolicy Bypass -File './serve.ps1'
